@@ -1,4 +1,4 @@
-Written against v1.1.0.
+Written against v1.2.0.
 
 Check that every patch still applies to the upstream release it is written against, in order, and that applying it a second time fails. Run this after changing a patch, and before moving an upstream pin.
 
@@ -17,25 +17,23 @@ Check that every patch still applies to the upstream release it is written again
     PATCHES=/path/to/patches-orchestra-testbench-core/patches
     ```
 
-3.  **Apply the two `orchestra/testbench-core` patches in order.**
+3.  **Apply the `orchestra/testbench-core` patch.**
 
     ```bash
     cd testbench-core
     git apply -p1 "$PATCHES/testbench-parallel-services-manifest.patch"; echo "services: $?"
-    git apply -p1 "$PATCHES/testbench-parallel-packages-manifest.patch"; echo "packages: $?"
     ```
 
-    Each prints `0`, and `git diff --stat` reports 2 files changed.
+    It prints `0`, and `git diff --stat` reports 1 file changed.
 
-4.  **Apply them a second time.** Each must fail, which shows the first run changed the code rather than finding it already patched.
+4.  **Apply it a second time.** It must fail, which shows the first run changed the code rather than finding it already patched.
 
     ```bash
     git apply -p1 "$PATCHES/testbench-parallel-services-manifest.patch"; echo "services again: $?"
-    git apply -p1 "$PATCHES/testbench-parallel-packages-manifest.patch"; echo "packages again: $?"
     cd ..
     ```
 
-    Each prints `1`, after an error naming the file the patch no longer applies to.
+    It prints `1`, after an error naming the file the patch no longer applies to.
 
 5.  **Do the same for the `laravel/framework` patch.**
 
@@ -48,7 +46,7 @@ Check that every patch still applies to the upstream release it is written again
 
     The first prints `0` and the second `1`.
 
-**Note:** the order in step 3 is the order in `composer.json`. A later patch is cut against the output of the earlier ones, so applying them out of order can fail even when each patch is correct.
+**Note:** apply the patches in the order `composer.json` lists them. A later patch is cut against the output of the earlier ones, so applying them out of order can fail even when each patch is correct.
 
 ## Reference
 

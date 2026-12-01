@@ -1,4 +1,4 @@
-Written against v1.1.0.
+Written against v1.2.0.
 
 The patch set at a glance: the upstream release each patch is written against, the order they apply in, the file each one changes, and the changes and tickets behind them. What each patch fixes and how is in the [README's Patches section](https://github.com/UAMS-Web/patches-orchestra-testbench-core#patches), which is kept beside the patch files so the two change together.
 
@@ -18,10 +18,9 @@ The patches apply in the order `composer.json` lists them, which is the order be
 | Order | File | Upstream package | File it changes | Added by | Retirement ticket |
 | --- | --- | --- | --- | --- | --- |
 | 1 | `testbench-parallel-services-manifest.patch` | `orchestra/testbench-core` | `src/Concerns/CreatesApplication.php` | [`a2e4cbf`](https://github.com/UAMS-Web/patches-orchestra-testbench-core/commit/a2e4cbf), reworked in [#4](https://github.com/UAMS-Web/patches-orchestra-testbench-core/pull/4) | [#1](https://github.com/UAMS-Web/patches-orchestra-testbench-core/issues/1) |
-| 2 | `testbench-parallel-packages-manifest.patch` | `orchestra/testbench-core` | `src/Foundation/PackageManifest.php` | [#7](https://github.com/UAMS-Web/patches-orchestra-testbench-core/pull/7), for [#5](https://github.com/UAMS-Web/patches-orchestra-testbench-core/issues/5) | none open |
-| 3 | `laravel-facade-stub-rename.patch` | `laravel/framework` | `src/Illuminate/Foundation/AliasLoader.php` | [#8](https://github.com/UAMS-Web/patches-orchestra-testbench-core/pull/8), for [#6](https://github.com/UAMS-Web/patches-orchestra-testbench-core/issues/6) | none open |
+| 2 | `laravel-facade-stub-rename.patch` | `laravel/framework` | `src/Illuminate/Foundation/AliasLoader.php` | [#8](https://github.com/UAMS-Web/patches-orchestra-testbench-core/pull/8), for [#6](https://github.com/UAMS-Web/patches-orchestra-testbench-core/issues/6) | none open |
 
-[#1](https://github.com/UAMS-Web/patches-orchestra-testbench-core/issues/1) retires the first patch once an `orchestra/testbench-core` release carries the fix. The offer to upstream ([#9](https://github.com/UAMS-Web/patches-orchestra-testbench-core/issues/9)) is closed with no upstream pull request posted.
+The services manifest patch retires when consumers require `orchestra/pest-plugin-testbench` and the `orchestra/testbench-core` pin moves from 11.6.0 to 11.6.2 or later (see [the measurement](https://github.com/UAMS-Web/patches-orchestra-testbench-core/issues/32), Windows 11, Pest 5), tracked by [#1](https://github.com/UAMS-Web/patches-orchestra-testbench-core/issues/1). The package manifest patch (`testbench-parallel-packages-manifest.patch`, [#5](https://github.com/UAMS-Web/patches-orchestra-testbench-core/issues/5)) is retired: every consumer requires the plugin ([#26](https://github.com/UAMS-Web/patches-orchestra-testbench-core/issues/26)). The offer to upstream ([#9](https://github.com/UAMS-Web/patches-orchestra-testbench-core/issues/9)) is closed with no upstream pull request posted.
 
 ## Reference
 
